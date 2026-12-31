@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>یادم تو را فراموش</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#758096;--line:#e7eaf1;--primary:#4f46e5;--pale:#eef2ff;--shadow:0 10px 30px #1725540c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:760px;margin:auto;padding:14px 14px 92px}.hero{background:linear-gradient(135deg,#172554,#4338ca 70%,#7c3aed);color:#fff;border-radius:26px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;left:20px;top:-35px;font-size:130px;color:#ffffff12}.eyebrow{font-size:12px;color:#c7d2fe}.hero h1{font-size:24px;margin:4px 0}.hero p{margin:0;color:#e0e7ff;font-size:13px}.today{margin-top:16px;display:inline-block;background:#ffffff1c;padding:6px 12px;border-radius:30px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.stat b{display:block;font-size:20px;color:var(--primary)}.stat span{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;gap:8px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;text-align:right;min-height:110px;box-shadow:var(--shadow);color:var(--ink)}.tile .ico{font-size:24px}.tile b{display:block;margin-top:6px}.tile small{color:var(--muted)}.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.navin{width:min(760px,100%);display:flex;justify-content:space-around}.nav button{background:none;color:var(--muted);font-size:11px;padding:5px 8px}.nav button.active{color:var(--primary);font-weight:bold}.nav span{display:block;font-size:19px}.page{display:none}.page.active{display:block}.btn{background:var(--primary);color:white;padding:10px 15px;border-radius:12px;font-size:13px}.btn.secondary{background:var(--pale);color:var(--primary)}.btn.danger{background:#fff1f2;color:#be123c}.btn.small{padding:6px 10px;font-size:11px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field textarea,.field select,.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;color:var(--ink);outline:none}.field textarea{min-height:85px;resize:vertical}.search{margin:8px 0}.item{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0}.item h3{margin:0 0 4px;font-size:14px}.item p{margin:3px 0;font-size:12px;color:var(--muted);white-space:pre-wrap}.item .actions{display:flex;gap:6px;margin-top:9px}.tag{display:inline-block;background:var(--pale);color:var(--primary);font-size:10px;padding:2px 8px;border-radius:20px}.tabs{display:flex;gap:6px;overflow:auto;padding:5px 0}.tabs button{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:22px;padding:7px 12px;font-size:11px;color:var(--muted)}.tabs button.active{background:var(--primary);color:white;border-color:var(--primary)}.empty{text-align:center;color:var(--muted);padding:24px;font-size:13px}.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.msg p{font-size:13px;margin:7px 0}.msg footer{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#fffbeb;color:#854d0e;border:1px solid #fde68a;border-radius:14px;padding:11px;font-size:11px;margin:12px 0}.status{border:1px solid var(--line);background:#fff;border-radius:13px;padding:9px 12px;margin:12px 0;font-size:12px}.status.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.status.warn{background:#fffbeb;border-color:#fde68a;color:#854d0e}.modal{position:fixed;inset:0;background:#0f172a88;display:none;align-items:end;justify-content:center;z-index:10;padding:10px}.modal.show{display:flex}.sheet{background:#fff;border-radius:22px 22px 14px 14px;width:min(700px,100%);max-height:90vh;overflow:auto;padding:18px}.sheet h3{margin:0}.close{float:left;background:#f1f5f9;border-radius:50%;width:32px;height:32px}.event{border-right:3px solid var(--primary);padding:8px 12px;margin:8px 0;background:#fff;border-radius:10px}.event b{font-size:13px}.event small{display:block;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:390px){.app{padding-inline:10px}.nav button{padding-inline:5px;font-size:10px}.stats{gap:6px}.stat{padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="home" class="page active">
+ <header class="hero"><div class="eyebrow">همیشه به یادِ آنچه ارزشمند است</div><h1>یادم تو را فراموش</h1><p>برای آدم‌ها، لحظه‌ها و قول‌هایی که نباید فراموش شوند.</p><div class="today" id="todayText">امروز</div></header>
+ <div id="authStatus" class="status warn">در حال بررسی ورود ایتا…</div>
+ <div class="stats"><div class="stat"><b id="remCount">۰</b><span>یادآورها</span></div><div class="stat"><b id="peopleCount">۰</b><span>آدم‌های مهم</span></div><div class="stat"><b id="savedCount">۰</b><span>پیام ذخیره‌شده</span></div></div>
+ <div class="section-head"><h2>همراه‌های تو</h2><span class="muted">همه‌چیز مرتب و جداگانه</span></div>
+ <div class="grid">
+  <button class="tile" onclick="go('reminders')"><span class="ico">⏰</span><b>یادآورها</b><small>قرارها و کارهای مهم</small></button>
+  <button class="tile" onclick="go('people')"><span class="ico">💜</span><b>دفتر آدم‌های مهم</b><small>تولدها و خاطره‌ها</small></button>
+  <button class="tile" onclick="go('messages')"><span class="ico">💌</span><b>پیام‌یار</b><small>متن‌هایی برای موقعیت‌ها</small></button>
+  <button class="tile" onclick="go('events')"><span class="ico">🌙</span><b>مناسبت‌ها</b><small>ایرانی، مذهبی و جهانی</small></button>
+  <button class="tile" onclick="go('memo')"><span class="ico">📝</span><b>یادآور به خودم</b><small>حرف‌ها و هدف‌های شخصی</small></button>
+  <button class="tile" onclick="go('settings')"><span class="ico">⚙️</span><b>تنظیمات و پشتیبان</b><small>ظاهر و نگهداری اطلاعات</small></button>
+ </div>
+ <div class="notice">اطلاعات هر بخش جداگانه روی همین دستگاه ذخیره می‌شود. برای انتقال به گوشی دیگر، از بخش پشتیبان‌گیری خروجی بگیر.</div>
+</section>
+<section id="reminders" class="page">
+ <div class="section-head"><h2>⏰ یادآورها</h2><button class="btn" onclick="openForm('reminders')">＋ مورد جدید</button></div><p class="muted">قرارها، کارها و تاریخ‌های مهم تو در این بخش می‌مانند.</p><input class="search" placeholder="جست‌وجو در یادآورها..." oninput="renderList('reminders',this.value)"><div id="remindersList"></div>
+</section>
+<section id="people" class="page">
+ <div class="section-head"><h2>💜 دفتر آدم‌های مهم</h2><button class="btn" onclick="openForm('people')">＋ افزودن شخص</button></div><p class="muted">نام، نسبت، راه ارتباط و روزهای مهم عزیزانت را نگه دار.</p><input class="search" placeholder="جست‌وجوی افراد..." oninput="renderList('people',this.value)"><div id="peopleList"></div>
+</section>
+<section id="memo" class="page">
+ <div class="section-head"><h2>📝 یادآور به خودم</h2><button class="btn" onclick="openForm('memo')">＋ یادداشت تازه</button></div><p class="muted">قول‌هایی که به خودت می‌دهی، فکرها و هدف‌هایت.</p><input class="search" placeholder="جست‌وجو..." oninput="renderList('memo',this.value)"><div id="memoList"></div>
+</section>
+<section id="messages" class="page">
+ <div class="section-head"><h2>💌 پیام‌یار متنی</h2><span class="tag" id="messageTotal">۸۰۰ متن</span></div>
+ <p class="muted">موضوع را انتخاب کن، متن‌ها را بخوان، ویرایش کن یا به علاقه‌مندی‌ها اضافه کن.</p>
+ <div class="tabs" id="messageTabs"></div><input class="search" id="messageSearch" placeholder="جست‌وجو در متن‌ها..." oninput="renderMessages()">
+ <div class="row"><button class="btn secondary small" onclick="showFavorites()">★ علاقه‌مندی‌ها</button><button class="btn secondary small" onclick="showAllMessages()">نمایش همه موضوع‌ها</button></div><div id="messagesList"></div>
+ <div class="notice">متن‌ها برای الهام گرفتن و شخصی‌سازی هستند. پیام‌یار پیام را کپی می‌کند؛ خودش به ایتا ارسال نمی‌کند. این بخش از متن‌های آماده و ترکیبی استفاده می‌کند و مدل هوش مصنوعی آنلاین نیست.</div>
+</section>
+<section id="events" class="page">
+ <div class="section-head"><h2>🌙 مناسبت‌ها</h2></div><p class="muted">مناسبت‌های شناخته‌شده ایرانی، مذهبی و جهانی. تاریخ‌های قمری هر سال جابه‌جا می‌شوند؛ تاریخ دقیقشان را با تقویم رسمی همان سال تطبیق بده.</p>
+ <div class="tabs" id="eventTabs"></div><input class="search" id="eventSearch" placeholder="جست‌وجوی مناسبت..." oninput="renderEvents()"><div id="eventsList"></div>
+</section>
+<section id="settings" class="page">
+ <div class="section-head"><h2>⚙️ تنظیمات</h2></div>
+ <div class="card">
+  <div class="field"><label>نمایش تقویم</label><select id="calendarMode"><option value="both">شمسی و میلادی</option><option value="jalali">شمسی</option><option value="gregorian">میلادی</option></select></div>
+  <div class="field"><label>نمایش اعداد</label><select id="digitMode"><option value="fa">فارسی</option><option value="en">انگلیسی</option></select></div>
+  <button class="btn" onclick="saveSettings()">ذخیره تنظیمات</button>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>پشتیبان‌گیری و بازیابی</h3><p class="muted">همه بخش‌ها در یک فایل پشتیبان JSON ذخیره می‌شوند، اما داخل برنامه همچنان جدا هستند.</p><div class="row"><button class="btn" onclick="backup()">دریافت پشتیبان</button><button class="btn secondary" onclick="$('restoreFile').click()">بازیابی پشتیبان</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreBackup(event)"></div></div>
+ <div class="notice">ورود ایتا در این نسخه از طریق سرور بررسی می‌شود. یادآورها و مخاطبان هنوز فقط روی همین دستگاه ذخیره می‌شوند؛ اعلان پس‌زمینه، همگام‌سازی ابری و ارسال خودکار پیام فعال نیست.</div>
+ <div class="card"><h3>حریم خصوصی</h3><p class="muted">اطلاعات شخصی دفتر و یادآورها روی مرورگر همین دستگاه ذخیره می‌شود. فقط داده اولیه ورود ایتا برای اعتبارسنجی به سرور ارسال می‌شود.</p></div>
+</section>
+</div>
+<nav class="nav"><div class="navin">
+<button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button><button data-page="reminders" onclick="go('reminders')"><span>⏰</span>یادآورها</button><button data-page="people" onclick="go('people')"><span>💜</span>آدم‌ها</button><button data-page="messages" onclick="go('messages')"><span>💌</span>پیام‌یار</button><button data-page="settings" onclick="go('settings')"><span>⚙️</span>بیشتر</button>
+</div></nav>
+<div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">×</button><h3 id="formTitle">افزودن</h3><div id="formBody"></div></div></div>
+<script>
+const KEYS={reminders:'yademto-reminders-v3',people:'yademto-people-v3',memo:'yademto-memo-v3',saved:'yademto-saved-messages-v3',settings:'yademto-settings-v3'};
+const $=id=>document.getElementById(id);
+function read(k){try{const v=JSON.parse(localStorage.getItem(KEYS[k])||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function write(k,v){localStorage.setItem(KEYS[k],JSON.stringify(v))}
+let editing=null,activeMsg='همه',activeEvent='همه',favoritesOnly=false;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function today(){return new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date())}
+$('todayText').textContent=today();
+
+/* ناوبری داخلی و دکمه رسمی بازگشت ایتا */
+let pageStack=['home'],currentPage='home';
+const webApp=window.Eitaa?.WebApp;
+function updateBackButton(){try{if(!webApp?.BackButton)return;if(currentPage==='home'||pageStack.length<=1)webApp.BackButton.hide();else webApp.BackButton.show()}catch(e){}}
+function go(p,fromBack=false){
+ if(!$(p))return;
+ if(p===currentPage&&!fromBack)return;
+ if(!fromBack){if(pageStack[pageStack.length-1]!==p)pageStack.push(p)}
+ currentPage=p;
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ $(p).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ if(['reminders','people','memo'].includes(p))renderList(p);
+ if(p==='messages')renderMessages();if(p==='events')renderEvents();if(p==='home')stats();
+ updateBackButton();window.scrollTo(0,0);
+}
+function goBack(){if(pageStack.length>1){pageStack.pop();go(pageStack[pageStack.length-1],true)}else{go('home')}}
+try{if(webApp?.BackButton){webApp.BackButton.onClick(goBack);updateBackButton()}}catch(e){}
+window.addEventListener('popstate',()=>{if(pageStack.length>1)goBack()});
+
+/* احراز هویت: initData خام با POST به تابع Netlify ارسال می‌شود. */
+async function verifyEitaaLogin(){
+ const box=$('authStatus');
+ const raw=webApp?.initData;
+ if(!raw){box.className='status warn';box.textContent='برنامه در حالت مرورگر عادی باز شده است؛ برای ورود رسمی، آن را از داخل ایتا اجرا کن.';return}
+ box.className='status warn';box.textContent='در حال اعتبارسنجی امن حساب ایتا…';
+ try{
+  const response=await fetch('/.netlify/functions/verify-eitaa',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:raw,cache:'no-store'});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'اعتبارسنجی ورود انجام نشد.');
+  const u=result.user||{};
+  const display=[u.first_name,u.last_name].filter(Boolean).join(' ');
+  box.className='status ok';
+  box.textContent='ورود ایتا تأیید شد'+(display?' · '+display:'')+(u.id?' · شناسه: '+u.id:'');
+ }catch(err){
+  box.className='status warn';
+  box.textContent='ورود ایتا تأیید نشد: '+(err.message||'خطای ارتباط با سرور');
+ }
+}
+verifyEitaaLogin();
+
+function stats(){$('remCount').textContent=fa(read('reminders').length);$('peopleCount').textContent=fa(read('people').length);$('savedCount').textContent=fa(read('saved').length)}
+const configs={reminders:{title:'یادآور',fields:[['title','عنوان','text'],['date','تاریخ (مثلاً ۱۴۰۵/۱۰/۱۹)','text'],['time','ساعت (اختیاری)','time'],['note','توضیحات','textarea']]},people:{title:'شخص مهم',fields:[['name','نام و نام خانوادگی','text'],['relation','نسبت یا توضیح','text'],['phone','شماره تماس','tel'],['birthday','تاریخ تولد','text'],['note','یادداشت','textarea']]},memo:{title:'یادداشت شخصی',fields:[['title','عنوان','text'],['date','تاریخ (اختیاری)','text'],['note','متن یادداشت','textarea']]}};
+function openForm(type,id=null){editing=id;let c=configs[type],old=id?read(type).find(x=>x.id===id):{};$('formTitle').textContent=(id?'ویرایش ':'افزودن ')+c.title;$('formBody').innerHTML=c.fields.map(([k,l,t])=>`<div class="field"><label>${l}</label>${t==='textarea'?`<textarea id="f_${k}">${esc(old?.[k]||'')}</textarea>`:`<input id="f_${k}" type="${t}" value="${esc(old?.[k]||'')}">`}</div>`).join('')+`<button class="btn" onclick="saveForm('${type}')">ذخیره</button>`;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function saveForm(type){let c=configs[type],obj={id:editing||Date.now().toString()};c.fields.forEach(([k])=>obj[k]=$('f_'+k).value.trim());if(!obj[c.fields[0][0]]){alert('لطفاً عنوان یا نام را وارد کن.');return}let a=read(type),i=a.findIndex(x=>String(x.id)===String(obj.id));if(i>=0)a[i]=obj;else a.unshift(obj);write(type,a);closeModal();renderList(type);stats()}
+function delItem(type,id){if(!confirm('این مورد حذف شود؟'))return;write(type,read(type).filter(x=>String(x.id)!==String(id)));renderList(type);stats()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderList(type,q=''){let arr=read(type).filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));$(type+'List').innerHTML=arr.length?arr.map(x=>{let title=x.title||x.name||'بدون عنوان',sub=[x.relation,x.date||x.birthday,x.time,x.phone].filter(Boolean).join(' · ');return `<article class="item"><h3>${esc(title)}</h3>${sub?`<span class="tag">${esc(sub)}</span>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}<div class="actions"><button class="btn secondary small" onclick="openForm('${type}','${esc(String(x.id))}')">ویرایش</button><button class="btn danger small" onclick="delItem('${type}','${esc(String(x.id))}')">حذف</button></div></article>`}).join(''):'<div class="empty">هنوز موردی ثبت نشده است. با دکمه بالا اولین مورد را اضافه کن. 🌱</div>'}
+const topics={
+'تولد':['تولدت مبارک','امروز روز توست','آرزو می‌کنم سال تازه زندگی‌ات','امیدوارم لبخند از دلت دور نشود','یک سال دیگر از درخشش تو گذشت'],
+'عاشقانه':['بودنت برای من','هر بار که به تو فکر می‌کنم','کنار تو حتی روزهای معمولی','دوست داشتن تو','تو از آن اتفاق‌های قشنگ زندگی'],
+'دوستانه':['رفیق خوبم','داشتن دوستی مثل تو','رفاقت یعنی','خواستم یادآوری کنم','امیدوارم همیشه'],
+'تشکر':['از صمیم قلب ممنونم','قدردان مهربانی‌ات هستم','شاید کم گفته باشم اما','محبتت را فراموش نمی‌کنم','برای همه همراهی‌هایت'],
+'عذرخواهی':['اگر حرف یا رفتارم','می‌دانم شاید ناراحتت کرده باشم','قصد رنجاندنت را نداشتم','از ته دل متأسفم','دوست دارم فرصتی باشد تا'],
+'دلتنگی':['این روزها بیشتر','جای خالی‌ات','گاهی یک خاطره','دلم برای حرف زدن با تو','کاش زودتر'],
+'تبریک':['این موفقیت قشنگ','از شنیدن خبر خوبت','شایسته بهترین اتفاق‌هایی','امیدوارم این شروع','به داشتن چنین پشتکاری'],
+'تسلیت':['در این روزهای دشوار','از شنیدن این خبر','برای شما و خانواده','می‌دانم هیچ واژه‌ای','در غمتان شریکم']
+};
+const endings=['برایت آرامش، سلامتی و روزهایی روشن آرزو دارم.','امیدوارم همیشه دلت قرص و لبت خندان باشد.','از ته دل بهترین‌ها را برایت می‌خواهم.','امیدوارم اتفاق‌های خوب یکی‌یکی سر راهت قرار بگیرند.','یادت باشد که بودنت ارزشمند است.','امیدوارم مهربانی دنیا چند برابر به خودت برگردد.','هر جا هستی دلت گرم و روزگارت زیبا باشد.','برای تو که سزاوار بهترین‌هایی، روزهای درخشان آرزو می‌کنم.','امیدوارم این حس خوب همیشه همراهت بماند.','با مهر و احترام، بهترین‌ها برای تو.'];
+const middle=['و از اینکه در زندگی‌ام هستی خوشحالم.','و دلم می‌خواهد این را بدانی.','و امیدوارم همیشه به خودت افتخار کنی.','و هیچ‌وقت امیدت را از دست ندهی.','و لبخندت دلیل قشنگی روزهای اطرافیان باشد.','و مطمئن باش خوبی‌هایت دیده می‌شود.','و برای من جایگاه ویژه‌ای داری.','و از صمیم قلب برایت خوشحالم.'];
+const messages={};Object.keys(topics).forEach(topic=>{let a=[];for(let i=0;i<100;i++){let start=topics[topic][i%topics[topic].length],mid=middle[Math.floor(i/middle.length)%middle.length],end=endings[(i*7+Math.floor(i/8))%endings.length];a.push({id:topic+'-'+i,text:start+'، '+mid+' '+end})}messages[topic]=a});
+function renderMessages(){let cats=['همه',...Object.keys(messages)];$('messageTabs').innerHTML=cats.map(c=>`<button class="${activeMsg===c?'active':''}" onclick="activeMsg='${c}';favoritesOnly=false;renderMessages()">${esc(c)}</button>`).join('');let arr=activeMsg==='همه'?Object.entries(messages).flatMap(([c,a])=>a.map(x=>({...x,cat:c}))):messages[activeMsg].map(x=>({...x,cat:activeMsg}));if(favoritesOnly)arr=read('saved');let q=$('messageSearch').value.toLowerCase();arr=arr.filter(x=>(x.text+' '+x.cat).toLowerCase().includes(q));$('messagesList').innerHTML=arr.slice(0,150).map(x=>`<article class="msg"><span class="tag">${esc(x.cat)}</span><p>${esc(x.text)}</p><footer><button class="btn small" onclick="copyText('${encodeURIComponent(x.text)}')">کپی متن</button><button class="btn secondary small" onclick="saveMessage('${encodeURIComponent(x.text)}','${encodeURIComponent(x.cat)}')">☆ ذخیره</button></footer></article>`).join('')||'<div class="empty">متنی پیدا نشد.</div>'}
+function showFavorites(){favoritesOnly=true;renderMessages()}function showAllMessages(){activeMsg='همه';favoritesOnly=false;$('messageSearch').value='';renderMessages()}
+function copyText(s){let t=decodeURIComponent(s);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('متن کپی شد.')).catch(()=>prompt('متن را کپی کن:',t));else prompt('متن را کپی کن:',t)}
+function saveMessage(s,c){let t=decodeURIComponent(s),cat=decodeURIComponent(c),a=read('saved');if(!a.some(x=>x.text===t)){a.unshift({id:Date.now(),text:t,cat});write('saved',a);alert('به پیام‌های ذخیره‌شده اضافه شد.')}else alert('این پیام قبلاً ذخیره شده است.');stats()}
+const events=[
+['ملی','نوروز','۱ فروردین','آغاز سال نو و جشن باستانی ایرانیان'],['ملی','روز جمهوری اسلامی','۱۲ فروردین','مناسبت ملی ایران'],['ملی','روز طبیعت','۱۳ فروردین','سیزده‌بدر'],['ملی','روز معلم','۱۲ اردیبهشت','گرامیداشت مقام معلم'],['ملی','روز ملی خلیج فارس','۱۰ اردیبهشت','یادآور نام تاریخی خلیج فارس'],['ملی','روز دختر','۱ ذی‌القعده','تاریخ قمری؛ هر سال متغیر'],['ملی','شب یلدا','۳۰ آذر','بلندترین شب سال'],['ملی','چهارشنبه‌سوری','آخرین سه‌شنبه سال','آیین کهن ایرانی'],['ملی','روز دانشجو','۱۶ آذر','گرامیداشت دانشجویان'],['ملی','روز پدر','۱۳ رجب','تاریخ قمری؛ هر سال متغیر'],['ملی','روز مادر','۲۰ جمادی‌الثانی','تاریخ قمری؛ هر سال متغیر'],
+['مذهبی','عید فطر','۱ شوال','پایان ماه رمضان؛ وابسته به رؤیت هلال'],['مذهبی','عید قربان','۱۰ ذی‌الحجه','از اعیاد بزرگ اسلامی'],['مذهبی','عید غدیر خم','۱۸ ذی‌الحجه','عید ولایت'],['مذهبی','مبعث پیامبر','۲۷ رجب','مناسبت مذهبی'],['مذهبی','عاشورای حسینی','۱۰ محرم','روز سوگواری امام حسین (ع)'],['مذهبی','تاسوعای حسینی','۹ محرم','روز سوگواری'],['مذهبی','اربعین حسینی','۲۰ صفر','چهلمین روز پس از عاشورا'],['مذهبی','میلاد پیامبر اکرم','۱۷ ربیع‌الاول','مناسبت مذهبی'],['مذهبی','ولادت امام علی','۱۳ رجب','روز پدر در تقویم رسمی ایران'],['مذهبی','نیمه شعبان','۱۵ شعبان','میلاد امام زمان (عج)'],['مذهبی','شب قدر','۱۹، ۲۱ و ۲۳ رمضان','شب‌های قدر؛ تاریخ قمری'],
+['جهانی','روز جهانی زن','۸ مارس','گرامیداشت حقوق زنان'],['جهانی','روز جهانی زمین','۲۲ آوریل','توجه به محیط زیست'],['جهانی','روز جهانی کارگر','۱ مه','گرامیداشت کارگران'],['جهانی','روز جهانی کودک','۲۰ نوامبر','توجه به حقوق کودکان'],['جهانی','روز جهانی صلح','۲۱ سپتامبر','دعوت به صلح و همبستگی'],['جهانی','روز جهانی کتاب','۲۳ آوریل','ترویج کتاب‌خوانی'],['جهانی','روز جهانی معلم','۵ اکتبر','گرامیداشت آموزگاران'],['جهانی','روز جهانی سلامت','۷ آوریل','توجه به سلامت همگانی'],['جهانی','روز جهانی محیط زیست','۵ ژوئن','حفاظت از طبیعت'],['جهانی','روز جهانی معلولان','۳ دسامبر','توجه به دسترس‌پذیری و برابری'],['جهانی','روز جهانی داوطلب','۵ دسامبر','قدردانی از کار داوطلبانه'],['جهانی','روز جهانی خانواده','۱۵ مه','اهمیت خانواده'],['جهانی','روز جهانی دوستی','۳۰ ژوئیه','گرامیداشت دوستی'],['جهانی','روز جهانی پست','۹ اکتبر','گرامیداشت خدمات پستی'],['جهانی','روز جهانی غذا','۱۶ اکتبر','امنیت غذایی و تغذیه'],['جهانی','روز جهانی ایدز','۱ دسامبر','آگاهی‌رسانی سلامت'],['جهانی','روز جهانی حقوق بشر','۱۰ دسامبر','کرامت و حقوق انسانی'],['جهانی','روز جهانی موزه','۱۸ مه','میراث فرهنگی'],['جهانی','روز جهانی موسیقی','۲۱ ژوئن','گرامیداشت موسیقی'],['جهانی','روز جهانی حیوانات','۴ اکتبر','حمایت از حیوانات']
+];
+function renderEvents(){let cats=['همه','ملی','مذهبی','جهانی'];$('eventTabs').innerHTML=cats.map(c=>`<button class="${activeEvent===c?'active':''}" onclick="activeEvent='${c}';renderEvents()">${esc(c)}</button>`).join('');let q=$('eventSearch').value.toLowerCase();let a=events.filter(e=>(activeEvent==='همه'||e[0]===activeEvent)&&e.join(' ').toLowerCase().includes(q));$('eventsList').innerHTML=a.map(e=>`<div class="event"><span class="tag">${esc(e[0])}</span><b>${esc(e[1])}</b><small>${esc(e[2])} · ${esc(e[3])}</small></div>`).join('')||'<div class="empty">مناسبتی پیدا نشد.</div>'}
+function saveSettings(){let s={calendar:$('calendarMode').value,digits:$('digitMode').value};localStorage.setItem(KEYS.settings,JSON.stringify(s));alert('تنظیمات ذخیره شد.')}
+function backup(){let data={version:3,created:new Date().toISOString(),data:{}};Object.keys(KEYS).forEach(k=>{try{data.data[k]=JSON.parse(localStorage.getItem(KEYS[k])||'[]')}catch{data.data[k]=[]}});let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='yademto-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function restoreBackup(e){let f=e.target.files?.[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.data||typeof d.data!=='object')throw Error();if(!confirm('اطلاعات پشتیبان جایگزین اطلاعات فعلی همین بخش‌ها شود؟'))return;Object.keys(KEYS).forEach(k=>{if(d.data[k]!==undefined)localStorage.setItem(KEYS[k],JSON.stringify(d.data[k]))});alert('بازیابی انجام شد.');stats();renderList('reminders');renderList('people');renderList('memo')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f);e.target.value=''}
+/* مهاجرت: داده‌های قدیمی حذف نمی‌شوند؛ فقط به کلیدهای جدید کپی می‌شوند. */
+(function migrate(){if(localStorage.getItem('yademto-migrated-v3'))return;try{let old=JSON.parse(localStorage.getItem('yademto-items')||'[]');if(Array.isArray(old)&&old.length&&!read('reminders').length){write('reminders',old.map((x,i)=>({id:String(x.id||'old-'+i),title:x.title||'یادآور قدیمی',date:x.date||'',note:x.note||'',time:'',category:x.cat||''})));}let oldPeople=JSON.parse(localStorage.getItem('yademto-people')||'[]');if(Array.isArray(oldPeople)&&oldPeople.length&&!read('people').length){write('people',oldPeople.map((x,i)=>({...x,id:String(x.id||'old-person-'+i),name:x.name||x.title||'مخاطب قبلی'})));}localStorage.setItem('yademto-migrated-v3','1')}catch(e){console.warn('Migration issue',e)}})();
+stats();renderList('reminders');renderList('people');renderList('memo');$('messageTotal').textContent=fa(Object.values(messages).reduce((n,a)=>n+a.length,0))+' متن';
+let st={};try{st=JSON.parse(localStorage.getItem(KEYS.settings)||'{}')}catch{}if(st.calendar)$('calendarMode').value=st.calendar;if(st.digits)$('digitMode').value=st.digits;
+</script>
+</body></html>
