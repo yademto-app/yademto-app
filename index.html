@@ -74,10 +74,11 @@ const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function today(){return new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date())}
 $('todayText').textContent=today();
 
-/* ناوبری داخلی و دکمه رسمی بازگشت ایتا */
-let pageStack=['home'],currentPage='home';
-const webApp=window.Eitaa?.WebApp;
-function updateBackButton(){try{if(!webApp?.BackButton)return;if(currentPage==='home'||pageStack.length<=1)webApp.BackButton.hide();else webApp.BackButton.show()}catch(e){}}
+/* ناوبری داخلی و دکمه رسمی بازگشت ایتا؛ WebApp ممکن است کمی دیرتر آماده شود. */
+let pageStack=['home'],currentPage='home',webApp=null,backButtonBound=false;
+function getWebApp(){return window.Eitaa?.WebApp||null}
+function updateBackButton(){webApp=getWebApp();try{if(!webApp?.BackButton)return;if(currentPage==='home'||pageStack.length<=1)webApp.BackButton.hide();else webApp.BackButton.show()}catch(e){}}
+function bindBackButton(){webApp=getWebApp();if(!webApp?.BackButton)return false;if(!backButtonBound){try{webApp.BackButton.onClick(goBack);backButtonBound=true}catch(e){}}updateBackButton();return true}
 function go(p,fromBack=false){
  if(!$(p))return;
  if(p===currentPage&&!fromBack)return;
@@ -91,17 +92,23 @@ function go(p,fromBack=false){
  updateBackButton();window.scrollTo(0,0);
 }
 function goBack(){if(pageStack.length>1){pageStack.pop();go(pageStack[pageStack.length-1],true)}else{go('home')}}
-try{if(webApp?.BackButton){webApp.BackButton.onClick(goBack);updateBackButton()}}catch(e){}
 window.addEventListener('popstate',()=>{if(pageStack.length>1)goBack()});
 
-/* احراز هویت: initData خام با POST به تابع Netlify ارسال می‌شود. */
+/* احراز هویت: initData خام با POST به تابع Cloudflare Pages ارسال می‌شود. */
 async function verifyEitaaLogin(){
  const box=$('authStatus');
- const raw=webApp?.initData;
- if(!raw){box.className='status warn';box.textContent='برنامه در حالت مرورگر عادی باز شده است؛ برای ورود رسمی، آن را از داخل ایتا اجرا کن.';return}
+ let raw='';
+ for(let i=0;i<40;i++){
+  webApp=getWebApp();
+  raw=webApp?.initData||'';
+  if(raw)break;
+  await new Promise(resolve=>setTimeout(resolve,250));
+ }
+ bindBackButton();
+ if(!raw){box.className='status warn';box.textContent='اطلاعات ورود ایتا دریافت نشد؛ اپلت را مستقیماً از داخل ایتا دوباره باز کن.';return}
  box.className='status warn';box.textContent='در حال اعتبارسنجی امن حساب ایتا…';
  try{
-  const response=await fetch('/.netlify/functions/verify-eitaa',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:raw,cache:'no-store'});
+  const response=await fetch('/verify-eitaa',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:raw,cache:'no-store'});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'اعتبارسنجی ورود انجام نشد.');
   const u=result.user||{};
@@ -113,6 +120,7 @@ async function verifyEitaaLogin(){
   box.textContent='ورود ایتا تأیید نشد: '+(err.message||'خطای ارتباط با سرور');
  }
 }
+bindBackButton();
 verifyEitaaLogin();
 
 function stats(){$('remCount').textContent=fa(read('reminders').length);$('peopleCount').textContent=fa(read('people').length);$('savedCount').textContent=fa(read('saved').length)}
